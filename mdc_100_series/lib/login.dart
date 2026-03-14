@@ -22,8 +22,15 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
-  // TODO: Add text editing controllers (101)
+  // TODO: Add text editing controllers (101) DONE
+  final TextEditingController _usernameController = TextEditingController();
+  final TextEditingController _passwordController = TextEditingController();
   @override
+  void dispose() {
+    _usernameController.dispose();
+    _passwordController.dispose();
+  }
+
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
@@ -39,15 +46,15 @@ class _LoginPageState extends State<LoginPage> {
               ],
             ),
             const SizedBox(height: 120.0),
-            // TODO: Remove filled: true values (103)
-            // TODO: Add TextField widgets (101)
+            // TODO: Remove filled: true values (103) DONE
+            // TODO: Add TextField widgets (101) DONE
             // TODO: Add button bar (101)
 
             // TODO: Add TextField widgets (101)
 // [Name]
             TextField(
+              controller: _usernameController,
               decoration: const InputDecoration(
-                filled: true,
                 labelText: 'Username',
               ),
             ),
@@ -55,6 +62,7 @@ class _LoginPageState extends State<LoginPage> {
             const SizedBox(height: 12.0),
 // [Password]
             TextField(
+              controller: _passwordController,
               decoration: const InputDecoration(
                 filled: true,
                 labelText: 'Password',
