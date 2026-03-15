@@ -94,6 +94,9 @@ class HomePage extends StatelessWidget {
     return AsymmetricView(
         products: ProductsRepository.loadProducts(Category.all));
     // TODO: Pass Category variable to AsymmetricView (104)
+    return AsymmetricView(
+      products: ProductsRepository.loadProducts(category),
+    );
     return Scaffold(
       // TODO: Add app bar (102) DONE
       appBar: AppBar(
