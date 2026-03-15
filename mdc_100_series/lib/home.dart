@@ -14,7 +14,6 @@
 
 import 'package:flutter/material.dart';
 
-import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import 'model/product.dart';
@@ -43,6 +42,7 @@ class HomePage extends StatelessWidget {
       return Card(
         clipBehavior: Clip.antiAlias,
         // TODO: Adjust card heights (103)
+        elevation: 0.0,
         child: Column(
           // TODO: Center items on the card (103)
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -93,6 +93,7 @@ class HomePage extends StatelessWidget {
     return Scaffold(
       // TODO: Add app bar (102) DONE
       appBar: AppBar(
+        backgroundColor: Color(0xFFEAA4A4),
         leading: IconButton(
           icon: const Icon(
             Icons.menu,
@@ -104,7 +105,6 @@ class HomePage extends StatelessWidget {
         ),
         // TODO: Add buttons and title (102) DONE
         title: const Text('SHRINE'),
-        backgroundColor: Colors.pink,
         // TODO: Add trailing buttons (102) DONE
 
         actions: <Widget>[
