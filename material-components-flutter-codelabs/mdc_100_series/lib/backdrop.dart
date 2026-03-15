@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'model/product.dart';
+import 'login.dart';
 
 // TODO: Add velocity constant (104)
 // TODO: Add velocity constant (104)
@@ -252,9 +253,42 @@ class _BackdropState extends State<Backdrop>
       // TODO: Remove leading property (104) DONE
       // TODO: Create title with _BackdropTitle parameter (104)
 
-      title: Text('SHRINE'),
+      title: _BackdropTitle(
+        listenable: _controller.view,
+        onPress: _toggleBackdropLayerVisibility,
+        frontTitle: widget.frontTitle,
+        backTitle: widget.backTitle,
+      ),
       actions: <Widget>[
         // TODO: Add shortcut to login screen from trailing icons (104)
+
+        // TODO: Add shortcut to login screen from trailing icons (104)
+        IconButton(
+          icon: const Icon(
+            Icons.search,
+            semanticLabel: 'login', // New code
+          ),
+          onPressed: () {
+            // TODO: Add open login (104)
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (BuildContext context) => LoginPage()),
+            );
+          },
+        ),
+        IconButton(
+          icon: const Icon(
+            Icons.tune,
+            semanticLabel: 'login', // New code
+          ),
+          onPressed: () {
+            // TODO: Add open login (104)
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (BuildContext context) => LoginPage()),
+            );
+          },
+        ),
         IconButton(
           icon: Icon(
             Icons.search,
