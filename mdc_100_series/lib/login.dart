@@ -69,25 +69,30 @@ class _LoginPageState extends State<LoginPage> {
               ),
               obscureText: true,
             ),
-            // TODO: Add button bar (101) DONE
+
+            // TODO: Add button bar (101)
             OverflowBar(
               alignment: MainAxisAlignment.end,
               // TODO: Add a beveled rectangular border to CANCEL (103)
               children: <Widget>[
-                TextButton(
-                  style: TextButton.styleFrom(
-                    shape: const BeveledRectangleBorder(
-                      borderRadius: BorderRadius.all(Radius.circular(5)),
-                    ),
-                  ),
-                  onPressed: () {},
-                  child: const Text("CANCEL"),
-                ),
-                ElevatedButton(
-                  onPressed: () {},
-                  child: const Text("NEXT"),
-                ),
                 // TODO: Add buttons (101)
+
+                TextButton(
+                  child: const Text('CANCEL'),
+                  onPressed: () {
+                    // TODO: Clear the text fields (101)
+                    _usernameController.clear();
+                    _passwordController.clear();
+                  },
+                ),
+                // TODO: Add an elevation to NEXT (103)
+                // TODO: Add a beveled rectangular border to NEXT (103)
+                ElevatedButton(
+                  child: const Text('NEXT'),
+                  onPressed: () {
+                    // TODO: Show the next page (101)
+                  },
+                ),
               ],
             ),
           ],
