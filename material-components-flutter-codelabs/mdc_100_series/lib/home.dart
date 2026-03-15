@@ -170,7 +170,7 @@ class HomePage extends StatelessWidget {
           )
         ],
       ),
-      // TODO: Set resizeToAvoidBottomInset (101)
+
       resizeToAvoidBottomInset: false,
     );
   }
