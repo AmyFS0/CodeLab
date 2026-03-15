@@ -11,21 +11,21 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
-
+import 'supplemental/cut_corners_border.dart';
 import 'package:flutter/material.dart';
-import 'backdrop.dart'; // New code
-import 'category_menu_page.dart';
-import 'model/product.dart'; // New code
 import 'colors.dart';
 import 'home.dart';
 import 'login.dart';
-import 'supplemental/cut_corners_border.dart';
+import 'backdrop.dart';
+import 'model/product.dart';
+import 'category_menu_page.dart';
 
 // TODO: Convert ShrineApp to stateful widget (104)
-
 class ShrineApp extends StatefulWidget {
+  const ShrineApp({Key? key}) : super(key: key);
+
   @override
-  _ShrineAppState createState() => _ShrineAppState();
+  State<ShrineApp> createState() => _ShrineAppState();
 }
 
 class _ShrineAppState extends State<ShrineApp> {
@@ -45,14 +45,11 @@ class _ShrineAppState extends State<ShrineApp> {
       routes: {
         '/login': (BuildContext context) => const LoginPage(),
         // TODO: Change to a Backdrop with a HomePage frontLayer (104)
-
-        // TODO: Change to a Backdrop with a HomePage frontLayer (104)
         '/': (BuildContext context) => Backdrop(
               // TODO: Make currentCategory field take _currentCategory (104)
-              currentCategory: _currentCategory,
+              currentCategory: Category.all,
               // TODO: Pass _currentCategory for frontLayer (104)
               frontLayer: HomePage(category: _currentCategory),
-
               // TODO: Change backLayer field value to CategoryMenuPage (104)
               backLayer: CategoryMenuPage(
                 currentCategory: _currentCategory,
@@ -61,23 +58,18 @@ class _ShrineAppState extends State<ShrineApp> {
               frontTitle: const Text('SHRINE'),
               backTitle: const Text('MENU'),
             ),
-        // TODO: Make currentCategory field take _currentCategory (104)
-        // TODO: Pass _currentCategory for frontLayer (104)
-        // TODO: Change backLayer field value to CategoryMenuPage (104)
       },
       // TODO: Customize the theme (103)
-      theme: _kShrineTheme, // New code
+      theme: _kShrineTheme,
     );
   }
 }
 
 // TODO: Build a Shrine Theme (103)
-
-// TODO: Build a Shrine Theme (103)
 final ThemeData _kShrineTheme = _buildShrineTheme();
 
 ThemeData _buildShrineTheme() {
-  final ThemeData base = ThemeData.light();
+  final ThemeData base = ThemeData.light(useMaterial3: false);
   return base.copyWith(
     colorScheme: base.colorScheme.copyWith(
       primary: kShrinePink100,
@@ -85,17 +77,14 @@ ThemeData _buildShrineTheme() {
       secondary: kShrineBrown900,
       error: kShrineErrorRed,
     ),
-    // TODO: Add the text themes (103)
 
+    // TODO: Add the text themes (103)
     // TODO: Add the text themes (103)
     textTheme: _buildShrineTextTheme(base.textTheme),
     textSelectionTheme: const TextSelectionThemeData(
       selectionColor: kShrinePink100,
     ),
-
     // TODO: Add the icon themes (103)
-    // TODO: Decorate the inputs (103)
-
     // TODO: Decorate the inputs (103)
     inputDecorationTheme: const InputDecorationTheme(
       border: CutCornersBorder(),
@@ -111,8 +100,6 @@ ThemeData _buildShrineTheme() {
     ),
   );
 }
-
-// TODO: Build a Shrine Text Theme (103)
 
 // TODO: Build a Shrine Text Theme (103)
 TextTheme _buildShrineTextTheme(TextTheme base) {

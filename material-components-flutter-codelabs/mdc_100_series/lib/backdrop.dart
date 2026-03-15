@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
-
-import 'model/product.dart';
 import 'login.dart';
+import 'model/product.dart';
 
-// TODO: Add velocity constant (104)
 // TODO: Add velocity constant (104)
 const double _kFlingVelocity = 2.0;
 
@@ -28,17 +26,15 @@ class Backdrop extends StatefulWidget {
 }
 
 // TODO: Add _FrontLayer class (104)
-
-// TODO: Add _FrontLayer class (104)
 class _FrontLayer extends StatelessWidget {
   // TODO: Add on-tap callback (104)
   const _FrontLayer({
     Key? key,
-    this.onTap, // New code
+    required this.onTap,
     required this.child,
   }) : super(key: key);
 
-  final VoidCallback? onTap; // New code
+  final VoidCallback onTap;
   final Widget child;
 
   @override
@@ -68,7 +64,6 @@ class _FrontLayer extends StatelessWidget {
     );
   }
 }
-// TODO: Add _BackdropTitle class (104)
 
 // TODO: Add _BackdropTitle class (104)
 class _BackdropTitle extends AnimatedWidget {
@@ -155,14 +150,11 @@ class _BackdropTitle extends AnimatedWidget {
 }
 
 // TODO: Add _BackdropState class (104)
-
-// TODO: Add _BackdropState class (104)
 class _BackdropState extends State<Backdrop>
     with SingleTickerProviderStateMixin {
   final GlobalKey _backdropKey = GlobalKey(debugLabel: 'Backdrop');
 
   // TODO: Add AnimationController widget (104)
-
   // TODO: Add AnimationController widget (104)
   late AnimationController _controller;
 
@@ -177,7 +169,6 @@ class _BackdropState extends State<Backdrop>
   }
 
   // TODO: Add override for didUpdateWidget (104)
-
   @override
   void didUpdateWidget(Backdrop old) {
     super.didUpdateWidget(old);
@@ -190,8 +181,6 @@ class _BackdropState extends State<Backdrop>
   }
 
   // TODO: Add functions to get and change front layer visibility (104)
-
-  // TODO: Add functions to get and change front layer visibility (104)
   bool get _frontLayerVisible {
     final AnimationStatus status = _controller.status;
     return status == AnimationStatus.completed ||
@@ -202,8 +191,6 @@ class _BackdropState extends State<Backdrop>
     _controller.fling(
         velocity: _frontLayerVisible ? -_kFlingVelocity : _kFlingVelocity);
   }
-
-  // TODO: Add BuildContext and BoxConstraints parameters to _buildStack (104)
 
   // TODO: Add BuildContext and BoxConstraints parameters to _buildStack (104)
   Widget _buildStack(BuildContext context, BoxConstraints constraints) {
@@ -244,15 +231,9 @@ class _BackdropState extends State<Backdrop>
     var appBar = AppBar(
       elevation: 0.0,
       titleSpacing: 0.0,
-      // TODO: Replace leading menu icon with IconButton (104) DONE
-
-      leading: IconButton(
-        icon: const Icon(Icons.menu),
-        onPressed: _toggleBackdropLayerVisibility,
-      ),
-      // TODO: Remove leading property (104) DONE
+      // TODO: Replace leading menu icon with IconButton (104)
+      // TODO: Remove leading property (104)
       // TODO: Create title with _BackdropTitle parameter (104)
-
       title: _BackdropTitle(
         listenable: _controller.view,
         onPress: _toggleBackdropLayerVisibility,
@@ -261,8 +242,6 @@ class _BackdropState extends State<Backdrop>
       ),
       actions: <Widget>[
         // TODO: Add shortcut to login screen from trailing icons (104)
-
-        // TODO: Add shortcut to login screen from trailing icons (104)
         IconButton(
           icon: const Icon(
             Icons.search,
@@ -287,24 +266,6 @@ class _BackdropState extends State<Backdrop>
               context,
               MaterialPageRoute(builder: (BuildContext context) => LoginPage()),
             );
-          },
-        ),
-        IconButton(
-          icon: Icon(
-            Icons.search,
-            semanticLabel: 'search',
-          ),
-          onPressed: () {
-            // TODO: Add open login (104)
-          },
-        ),
-        IconButton(
-          icon: Icon(
-            Icons.tune,
-            semanticLabel: 'filter',
-          ),
-          onPressed: () {
-            // TODO: Add open login (104)
           },
         ),
       ],
