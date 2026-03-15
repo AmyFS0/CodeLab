@@ -78,28 +78,28 @@ class _LoginPageState extends State<LoginPage> {
                 TextButton(
                   child: const Text('CANCEL'),
                   onPressed: () {
-                    // TODO: Clear the text fields (101)
                     _usernameController.clear();
                     _passwordController.clear();
                   },
+                  style: TextButton.styleFrom(
+                    foregroundColor: Theme.of(context).colorScheme.secondary,
+                    shape: const BeveledRectangleBorder(
+                      borderRadius: BorderRadius.all(Radius.circular(7.0)),
+                    ),
+                  ),
                 ),
                 // TODO: Add an elevation to NEXT (103)
                 ElevatedButton(
-                  child: const Text('NEXT'),
-                  onPressed: () {
-                    Navigator.pop(context);
-                  },
                   style: ElevatedButton.styleFrom(
                     elevation: 8.0,
+                    shape: const BeveledRectangleBorder(
+                      borderRadius: BorderRadius.all(Radius.circular(7.0)),
+                    ),
                   ),
-                ),
-                // TODO: Add a beveled rectangular border to NEXT (103)
-                ElevatedButton(
-                  child: const Text('NEXT'),
                   onPressed: () {
-                    // TODO: Show the next page (101)
-                    Navigator.pop(context);
+                    Navigator.pop(context); // acción al presionar
                   },
+                  child: const Text('NEXT'),
                 ),
               ],
             ),
