@@ -26,11 +26,6 @@ class _LoginPageState extends State<LoginPage> {
   final TextEditingController _usernameController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
   @override
-  void dispose() {
-    _usernameController.dispose();
-    _passwordController.dispose();
-  }
-
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
