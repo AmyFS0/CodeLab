@@ -13,6 +13,7 @@
 // limitations under the License.
 
 import 'package:flutter/material.dart';
+import 'supplemental/asymmetric_view.dart';
 
 import 'package:intl/intl.dart';
 
@@ -134,6 +135,7 @@ class HomePage extends StatelessWidget {
         crossAxisCount: 2,
         padding: const EdgeInsets.all(16.0),
         childAspectRatio: 8.0 / 9.0,
+
         // TODO: Build a grid of cards (102)
         // TODO: Build a grid of cards (102) DONE
         children: <Widget>[
