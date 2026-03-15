@@ -24,7 +24,7 @@ class HomePage extends StatelessWidget {
     // TODO: Return an AsymmetricView (104)
     // TODO: Pass Category variable to AsymmetricView (104)
     return Scaffold(
-      // TODO: Add app bar (102)
+      // TODO: Add app bar (102) DONE
       appBar: AppBar(
         leading: IconButton(
           icon: const Icon(
@@ -35,9 +35,9 @@ class HomePage extends StatelessWidget {
             print('Menu button');
           },
         ),
-        // TODO: Add buttons and title (102)
+        // TODO: Add buttons and title (102) DONE
         title: const Text('SHRINE'),
-        // TODO: Add trailing buttons (102)
+        // TODO: Add trailing buttons (102) DONE
 
         actions: <Widget>[
           IconButton(
@@ -61,8 +61,13 @@ class HomePage extends StatelessWidget {
         ],
       ),
       // TODO: Add a grid view (102)
-      body: Center(
-        child: Text('You did it!'),
+
+      body: GridView.count(
+        crossAxisCount: 2,
+        padding: const EdgeInsets.all(16.0),
+        childAspectRatio: 8.0 / 9.0,
+        // TODO: Build a grid of cards (102)
+        children: <Widget>[Card()],
       ),
       // TODO: Set resizeToAvoidBottomInset (101)
       resizeToAvoidBottomInset: false,
