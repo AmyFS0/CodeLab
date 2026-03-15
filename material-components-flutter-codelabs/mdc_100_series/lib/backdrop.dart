@@ -83,9 +83,14 @@ class _BackdropState extends State<Backdrop>
   // TODO: Add override for didUpdateWidget (104)
 
   @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
+  void didUpdateWidget(Backdrop old) {
+    super.didUpdateWidget(old);
+
+    if (widget.currentCategory != old.currentCategory) {
+      _toggleBackdropLayerVisibility();
+    } else if (!_frontLayerVisible) {
+      _controller.fling(velocity: _kFlingVelocity);
+    }
   }
 
   // TODO: Add functions to get and change front layer visibility (104)
